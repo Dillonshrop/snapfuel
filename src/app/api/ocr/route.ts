@@ -25,6 +25,10 @@ export async function POST(req: NextRequest) {
     if (err instanceof Anthropic.RateLimitError) {
       return NextResponse.json({ error: "Scanner is busy. Try again in a moment or type the value." }, { status: 429 });
     }
+    if (err instanceof Anthropic.BadRequestError && /credit balance/i.test(err.message)) {
+      console.error("OCR out of credit", err.message);
+      return NextResponse.json({ error: "The scanner is out of credit. Type the value for now." }, { status: 503 });
+    }
     if (err instanceof Anthropic.AuthenticationError) {
       console.error("OCR auth error", err.message);
       return NextResponse.json({ error: "Scanner isn't set up (API key). Type the value for now." }, { status: 503 });

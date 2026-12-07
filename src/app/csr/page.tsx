@@ -219,14 +219,14 @@ function Detail({ f, onZoom }: { f: Fueling; onZoom: (url: string) => void }) {
         <Photo
           url={f.tail_photo_url}
           label="Tail"
-          note={f.tail_photo_url ? (f.tail_edited ? "Edited by hand" : "OCR read matched") : "Typed, no photo"}
+          note={f.tail_photo_url ? (f.tail_edited ? "Typed or corrected by hand" : "OCR read matched") : "Typed, no photo"}
           warn={f.tail_edited && !!f.tail_photo_url}
           onZoom={onZoom}
         />
         <Photo
           url={f.meter_photo_url}
           label="Meter"
-          note={f.meter_photo_url ? (f.meter_edited ? "Edited by hand" : "OCR read matched") : "Typed, no photo"}
+          note={f.meter_photo_url ? (f.meter_edited ? "Typed or corrected by hand" : "OCR read matched") : "Typed, no photo"}
           warn={f.meter_edited && !!f.meter_photo_url}
           onZoom={onZoom}
         />

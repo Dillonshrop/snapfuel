@@ -101,6 +101,9 @@ export default function TechPage() {
 
   async function onTailCapture(r: CaptureResult) {
     setCamera(null);
+    // Keep the photo for QA no matter what the scan returns; a new photo replaces the old scan.
+    setTailPhoto(r.photo);
+    setTailOcr(null);
     setSheet({ kind: "tail", photo: r.photo, loading: true, candidates: [] });
     try {
       const out = await postJson<{ candidates: string[] }>("/api/ocr", { kind: "tail", crop: r.crops.tail });
@@ -113,6 +116,8 @@ export default function TechPage() {
   async function onMeterCapture(r: CaptureResult) {
     if (!fuel) return;
     setCamera(null);
+    setMeterPhoto(r.photo);
+    setMeterOcr(null);
     setSheet({ kind: "meter", photo: r.photo, loading: true });
     try {
       const scan = await postJson<MeterScan>("/api/ocr", {
@@ -373,7 +378,12 @@ function ResultSheet({
           <img src={sheet.photo} alt="Captured photo" className="w-full max-h-48 object-cover rounded-xl mb-4" />
 
           {sheet.loading && <p className="text-center text-ramp-400 py-4">Reading the photo…</p>}
-          {sheet.error && <p className="text-center text-red-400 py-2">{sheet.error}</p>}
+          {sheet.error && (
+            <div className="text-center py-2">
+              <p className="text-red-400">{sheet.error}</p>
+              <p className="text-sm text-ramp-400 mt-1">The photo is still attached. Type the value and it uploads with the photo.</p>
+            </div>
+          )}
 
           {sheet.kind === "tail" && !sheet.loading && !sheet.error && (
             <>
@@ -394,7 +404,7 @@ function ResultSheet({
                   </div>
                 </>
               ) : (
-                <p className="text-center text-amber-400 py-2">No tail number found in the box.</p>
+                <p className="text-center text-amber-400 py-2">No tail number found in the box. The photo is still attached.</p>
               )}
             </>
           )}
