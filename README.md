@@ -8,7 +8,7 @@ Line techs log a fueling from their phone (fuel type, tail number, meter, meter 
 
 ## Stack
 
-Next.js (App Router) on Vercel · Supabase Postgres + Storage + Realtime · Claude API (`claude-opus-5-5`) for OCR.
+Next.js (App Router) on Vercel · Supabase Postgres + Storage + Realtime · Claude API (`claude-sonnet-5-5`) for OCR.
 
 ## Setup
 

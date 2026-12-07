@@ -4,7 +4,7 @@ import { z } from "zod";
 import { FuelType, normalizeWheels, readingSpec } from "./meter";
 import { pickTailCandidates } from "./tail";
 
-const MODEL = "claude-opus-5-5";
+const MODEL = "claude-sonnet-5-5";
 let client: Anthropic | null = null;
 function anthropic(): Anthropic {
   if (!client) client = new Anthropic(); // reads ANTHROPIC_API_KEY
