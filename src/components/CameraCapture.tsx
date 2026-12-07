@@ -185,7 +185,7 @@ export function CameraCapture({
         )}
       </div>
 
-      <div ref={areaRef} className="relative flex-1 overflow-hidden bg-ramp-800">
+      <div ref={areaRef} className="relative flex-1 overflow-hidden bg-raised">
         {filePhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img ref={imgRef} src={filePhoto} alt="Chosen photo" className="absolute inset-0 w-full h-full object-cover" />
@@ -206,12 +206,12 @@ export function CameraCapture({
         <p className="absolute left-0 right-0 bottom-6 text-center text-sm px-6 drop-shadow">{hint}</p>
 
         {status === "starting" && !filePhoto && (
-          <p className="absolute inset-0 flex items-center justify-center text-ramp-400">Starting camera…</p>
+          <p className="absolute inset-0 flex items-center justify-center text-muted">Starting camera…</p>
         )}
         {status === "nocamera" && !filePhoto && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-8 text-center">
             <p>Camera isn&apos;t available. Allow camera access, or take a photo instead.</p>
-            <button type="button" onClick={() => fileRef.current?.click()} className="rounded-xl bg-snap px-5 py-3 font-medium">
+            <button type="button" onClick={() => fileRef.current?.click()} className="rounded-xl bg-fuel text-on-fuel px-5 py-3 font-medium">
               Take or choose photo
             </button>
           </div>
@@ -219,7 +219,7 @@ export function CameraCapture({
       </div>
 
       <div className="flex items-center justify-between px-6 py-5 bg-black/80">
-        <button type="button" onClick={() => fileRef.current?.click()} className="text-sm text-snap-light w-20 text-left">
+        <button type="button" onClick={() => fileRef.current?.click()} className="text-sm text-fuel-ink w-20 text-left">
           {filePhoto ? "Other photo" : "Use photo"}
         </button>
         <button
@@ -229,7 +229,7 @@ export function CameraCapture({
           aria-label="Capture"
           className="h-18 w-18 rounded-full border-4 border-white bg-white/25 active:bg-white/60 disabled:opacity-40"
         />
-        <span className="w-20 text-right text-xs text-red-300">{error}</span>
+        <span className="w-20 text-right text-xs text-danger">{error}</span>
       </div>
       <input ref={fileRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onFile} />
     </div>

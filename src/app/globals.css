@@ -1,23 +1,116 @@
 @import "tailwindcss";
 
+/* Theme tokens. Dark is the default; [data-theme="light"] on <html> switches. */
+:root {
+  --sf-bg: #0a0d12;
+  --sf-surface: #11151c;
+  --sf-surface-2: #161b23;
+  --sf-raised: #1d232d;
+  --sf-line: #232a35;
+  --sf-line-strong: #323b48;
+  --sf-fg: #e9edf3;
+  --sf-muted: #8b95a6;
+  --sf-faint: #5d6675;
+  --sf-ok: #4cc38a;
+  --sf-warn: #f0913a;
+  --sf-danger: #f26d6d;
+
+  /* 100LL AvGas is dyed blue; Jet A is straw coloured. */
+  --sf-avgas: #3a86f0;
+  --sf-avgas-ink: #9cc3ff;
+  --sf-avgas-tint: rgb(58 134 240 / 0.16);
+  --sf-on-avgas: #ffffff;
+  --sf-jet: #dcb74e;
+  --sf-jet-ink: #ecd38a;
+  --sf-jet-tint: rgb(220 183 78 / 0.15);
+  --sf-on-jet: #2a2105;
+
+  /* Accent follows the selected fuel; neutral until one is picked. */
+  --sf-fuel: var(--sf-fg);
+  --sf-on-fuel: var(--sf-bg);
+  --sf-fuel-ink: var(--sf-fg);
+  --sf-fuel-tint: var(--sf-raised);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --sf-bg: #f3f4f6;
+  --sf-surface: #ffffff;
+  --sf-surface-2: #f8f9fb;
+  --sf-raised: #eceef2;
+  --sf-line: #e2e5ea;
+  --sf-line-strong: #cdd2d9;
+  --sf-fg: #12161c;
+  --sf-muted: #5c6574;
+  --sf-faint: #8e96a3;
+  --sf-ok: #188a55;
+  --sf-warn: #c4620e;
+  --sf-danger: #c93a3a;
+
+  --sf-avgas: #2a6fd6;
+  --sf-avgas-ink: #1b4f9e;
+  --sf-avgas-tint: #e4eefc;
+  --sf-on-avgas: #ffffff;
+  --sf-jet: #d8b03f;
+  --sf-jet-ink: #6f540a;
+  --sf-jet-tint: #f9f0d2;
+  --sf-on-jet: #2a2105;
+  color-scheme: light;
+}
+
+[data-fuel="avgas"] {
+  --sf-fuel: var(--sf-avgas);
+  --sf-on-fuel: var(--sf-on-avgas);
+  --sf-fuel-ink: var(--sf-avgas-ink);
+  --sf-fuel-tint: var(--sf-avgas-tint);
+}
+[data-fuel="jet_a"] {
+  --sf-fuel: var(--sf-jet);
+  --sf-on-fuel: var(--sf-on-jet);
+  --sf-fuel-ink: var(--sf-jet-ink);
+  --sf-fuel-tint: var(--sf-jet-tint);
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-ramp-950: #0b0e13;
-  --color-ramp-900: #0e1116;
-  --color-ramp-850: #151a21;
-  --color-ramp-800: #1b212a;
-  --color-ramp-700: #262c36;
-  --color-ramp-600: #2f3742;
-  --color-ramp-400: #8a94a6;
-  --color-snap: #1e6fd9;
-  --color-snap-light: #4c9bff;
+  --color-bg: var(--sf-bg);
+  --color-surface: var(--sf-surface);
+  --color-surface-2: var(--sf-surface-2);
+  --color-raised: var(--sf-raised);
+  --color-line: var(--sf-line);
+  --color-line-strong: var(--sf-line-strong);
+  --color-fg: var(--sf-fg);
+  --color-muted: var(--sf-muted);
+  --color-faint: var(--sf-faint);
+  --color-ok: var(--sf-ok);
+  --color-warn: var(--sf-warn);
+  --color-danger: var(--sf-danger);
+  --color-avgas: var(--sf-avgas);
+  --color-avgas-ink: var(--sf-avgas-ink);
+  --color-avgas-tint: var(--sf-avgas-tint);
+  --color-on-avgas: var(--sf-on-avgas);
+  --color-jet: var(--sf-jet);
+  --color-jet-ink: var(--sf-jet-ink);
+  --color-jet-tint: var(--sf-jet-tint);
+  --color-on-jet: var(--sf-on-jet);
+  --color-fuel: var(--sf-fuel);
+  --color-on-fuel: var(--sf-on-fuel);
+  --color-fuel-ink: var(--sf-fuel-ink);
+  --color-fuel-tint: var(--sf-fuel-tint);
 }
 
 html {
   -webkit-tap-highlight-color: transparent;
+  background: var(--sf-bg);
 }
 
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }

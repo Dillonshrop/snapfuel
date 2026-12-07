@@ -37,7 +37,7 @@ function Counter({
       onClick={onActivate}
       aria-label={`${field === "gallons" ? "Gallons this fueling" : "Totalizer"}: ${empty ? "not entered" : shown}. Tap to type.`}
       className={`flex items-center justify-center rounded-md px-1.5 py-1 outline-none transition-shadow ${
-        active ? "ring-2 ring-snap-light" : ""
+        active ? "ring-2 ring-fuel" : ""
       }`}
     >
       {shown.split("").map((d, i) => {
@@ -118,7 +118,7 @@ export function MeterFace({
         }}
       />
       {active && (
-        <p className="mt-1 text-xs text-snap-light">
+        <p className="mt-1 text-xs text-fuel-ink">
           Typing the {active === "gallons" ? "gallons" : "totalizer"}
           {spec && spec.decimals > 0 ? " (last digit is tenths)" : ""}.
         </p>

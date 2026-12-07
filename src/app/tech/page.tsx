@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { CameraCapture, CaptureResult, GuideBox } from "@/components/CameraCapture";
 import { MeterFace } from "@/components/MeterFace";
 import { Segmented } from "@/components/Segmented";
+import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { formatWheels, FuelType, isCompleteReading, readingSpec, roundLastWheel } from "@/lib/meter";
 import { isValidTail, normalizeTail } from "@/lib/tail";
 
@@ -40,16 +42,16 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 function StepLabel({ n, title, done, optional }: { n: number | null; title: string; done: boolean; optional?: boolean }) {
   return (
     <div className="flex items-center justify-between mb-2 mt-6">
-      <span className="text-sm text-ramp-400">
+      <span className="text-sm text-muted">
         {n != null ? `${n} · ` : ""}
         {title}
       </span>
       {optional ? (
-        <span className="text-xs text-ramp-400">Optional</span>
+        <span className="text-xs text-muted">Optional</span>
       ) : done ? (
-        <span className="text-xs text-emerald-400">✓ Done</span>
+        <span className="text-xs text-ok">✓ Done</span>
       ) : (
-        <span className="text-xs text-amber-400">Needed</span>
+        <span className="text-xs text-warn">Needed</span>
       )}
     </div>
   );
@@ -198,12 +200,12 @@ export default function TechPage() {
 
   if (done) {
     return (
-      <main className="min-h-dvh bg-ramp-850 text-slate-100 flex flex-col items-center justify-center px-6 text-center gap-4">
-        <div className="h-16 w-16 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-3xl">✓</div>
+      <main data-fuel={fuel ?? undefined} className="min-h-dvh bg-bg text-fg flex flex-col items-center justify-center px-6 text-center gap-4">
+        <div className="h-16 w-16 rounded-full bg-ok/15 text-ok flex items-center justify-center text-3xl">✓</div>
         <h1 className="text-xl font-medium">Uploaded</h1>
-        <p className="text-ramp-400 font-mono">{done}</p>
-        <p className="text-ramp-400 text-sm">The CSR desk can see it now.</p>
-        <button type="button" onClick={reset} className="mt-4 w-full max-w-sm rounded-2xl bg-snap py-4 text-lg font-medium">
+        <p className="text-muted font-mono">{done}</p>
+        <p className="text-muted text-sm">The CSR desk can see it now.</p>
+        <button type="button" onClick={reset} className="mt-4 w-full max-w-sm rounded-2xl bg-fuel text-on-fuel py-4 text-lg font-medium">
           Start next fueling
         </button>
       </main>
@@ -213,14 +215,15 @@ export default function TechPage() {
   const tailWarn = tailDone && !isValidTail(tailNorm);
 
   return (
-    <main className="min-h-dvh bg-ramp-850 text-slate-100">
-      <header className="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-ramp-850/95 backdrop-blur border-b border-ramp-700">
+    <main data-fuel={fuel ?? undefined} className="min-h-dvh bg-bg text-fg">
+      <header className="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-bg/95 backdrop-blur border-b border-line">
+        <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] transition-colors ${fuel ? "bg-fuel" : "bg-transparent"}`} />
         <span className="font-medium text-lg">
-          <span className="text-snap-light">⛽</span> SnapFuel
+          <span className="inline-flex items-center gap-2"><Logo size={22} /> SnapFuel</span>
         </span>
         <div className="flex items-center gap-3">
-          <span className="text-sm text-ramp-400">{doneCount} of 4 done</span>
-          <button type="button" onClick={signOut} className="text-xs text-ramp-400 underline">
+          <span className="text-sm text-muted">{doneCount} of 4 done</span>
+          <button type="button" onClick={signOut} className="text-xs text-muted underline">
             Sign out
           </button>
         </div>
@@ -233,8 +236,8 @@ export default function TechPage() {
           value={fuel}
           onChange={pickFuel}
           options={[
-            { value: "avgas", label: "AvGas" },
-            { value: "jet_a", label: "Jet A" },
+            { value: "avgas", label: "AvGas", dot: "bg-avgas" },
+            { value: "jet_a", label: "Jet A", dot: "bg-jet" },
           ]}
         />
 
@@ -248,19 +251,19 @@ export default function TechPage() {
             autoCorrect="off"
             spellCheck={false}
             aria-label="Tail number"
-            className="flex-1 min-w-0 rounded-xl bg-ramp-950 border border-ramp-600 px-4 py-3.5 font-mono text-lg tracking-wider outline-none focus:border-snap-light"
+            className="flex-1 min-w-0 rounded-xl bg-bg border border-line-strong px-4 py-3.5 font-mono text-lg tracking-wider outline-none focus:border-fuel"
           />
           <button
             type="button"
             onClick={() => setCamera("tail")}
-            className="rounded-xl bg-snap px-4 font-medium"
+            className="rounded-xl bg-fuel text-on-fuel px-4 font-medium"
             aria-label="Scan tail number with camera"
           >
             📷 Scan
           </button>
         </div>
-        {tailWarn && <p className="mt-1 text-xs text-amber-400">That doesn&apos;t look like a usual registration. Check it before uploading.</p>}
-        {tailPhoto && <p className="mt-1 text-xs text-ramp-400">Tail photo attached for QA.</p>}
+        {tailWarn && <p className="mt-1 text-xs text-warn">That doesn&apos;t look like a usual registration. Check it before uploading.</p>}
+        {tailPhoto && <p className="mt-1 text-xs text-muted">Tail photo attached for QA.</p>}
 
         {fuel === "jet_a" && (
           <>
@@ -287,15 +290,15 @@ export default function TechPage() {
               onChange={(field, v) => (field === "gallons" ? setGallons(v) : setTotalizer(v))}
             />
             <div className="mt-2 flex items-center justify-between">
-              <span className="text-xs text-ramp-400">Tap a counter to type it</span>
-              <button type="button" onClick={() => setCamera("meter")} className="rounded-xl bg-snap px-4 py-2.5 font-medium">
+              <span className="text-xs text-muted">Tap a counter to type it</span>
+              <button type="button" onClick={() => setCamera("meter")} className="rounded-xl bg-fuel text-on-fuel px-4 py-2.5 font-medium">
                 📷 Scan meter
               </button>
             </div>
-            {meterPhoto && <p className="mt-1 text-xs text-ramp-400">Meter photo attached for QA.</p>}
+            {meterPhoto && <p className="mt-1 text-xs text-muted">Meter photo attached for QA.</p>}
           </>
         ) : (
-          <p className="rounded-xl border border-dashed border-ramp-600 p-4 text-sm text-ramp-400">Pick the fuel type first.</p>
+          <p className="rounded-xl border border-dashed border-line-strong p-4 text-sm text-muted">Pick the fuel type first.</p>
         )}
 
         {fuel === "jet_a" && (
@@ -312,16 +315,20 @@ export default function TechPage() {
             />
           </>
         )}
+
+        <div className="mt-10 flex justify-center">
+          <ThemeToggle />
+        </div>
       </div>
 
-      <div className="fixed bottom-0 inset-x-0 bg-ramp-850/95 backdrop-blur border-t border-ramp-700 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="fixed bottom-0 inset-x-0 bg-bg/95 backdrop-blur border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-md">
-          {uploadError && <p className="mb-2 text-sm text-red-400">{uploadError}</p>}
+          {uploadError && <p className="mb-2 text-sm text-danger">{uploadError}</p>}
           <button
             type="button"
             onClick={upload}
             disabled={!ready || uploading}
-            className="w-full rounded-2xl bg-snap py-4 text-lg font-medium disabled:bg-ramp-700 disabled:text-ramp-400"
+            className="w-full rounded-2xl bg-fuel text-on-fuel py-4 text-lg font-medium disabled:bg-raised disabled:text-faint"
           >
             {uploading ? "Uploading…" : ready ? "Upload" : `Upload · ${4 - doneCount} left`}
           </button>
@@ -372,16 +379,16 @@ function ResultSheet({
 }) {
   return (
     <div className="fixed inset-0 z-40 bg-black/60 flex items-end" role="dialog" aria-label="Scan result">
-      <div className="w-full rounded-t-3xl bg-ramp-900 border-t border-ramp-700 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] max-h-[85dvh] overflow-y-auto">
+      <div className="w-full rounded-t-3xl bg-surface border-t border-line p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] max-h-[85dvh] overflow-y-auto">
         <div className="mx-auto max-w-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={sheet.photo} alt="Captured photo" className="w-full max-h-48 object-cover rounded-xl mb-4" />
 
-          {sheet.loading && <p className="text-center text-ramp-400 py-4">Reading the photo…</p>}
+          {sheet.loading && <p className="text-center text-muted py-4">Reading the photo…</p>}
           {sheet.error && (
             <div className="text-center py-2">
-              <p className="text-red-400">{sheet.error}</p>
-              <p className="text-sm text-ramp-400 mt-1">The photo is still attached. Type the value and it uploads with the photo.</p>
+              <p className="text-danger">{sheet.error}</p>
+              <p className="text-sm text-muted mt-1">The photo is still attached. Type the value and it uploads with the photo.</p>
             </div>
           )}
 
@@ -389,14 +396,14 @@ function ResultSheet({
             <>
               {sheet.candidates.length ? (
                 <>
-                  <p className="text-sm text-ramp-400 mb-2">Tap the tail number to use it</p>
+                  <p className="text-sm text-muted mb-2">Tap the tail number to use it</p>
                   <div className="flex flex-col gap-2">
                     {sheet.candidates.map((c) => (
                       <button
                         key={c}
                         type="button"
                         onClick={() => onUseTail(c, sheet.photo)}
-                        className="rounded-xl bg-ramp-800 border border-ramp-600 py-3 font-mono text-2xl tracking-wider text-emerald-400"
+                        className="rounded-xl bg-raised border border-line-strong py-3 font-mono text-2xl tracking-wider text-ok"
                       >
                         {c}
                       </button>
@@ -404,7 +411,7 @@ function ResultSheet({
                   </div>
                 </>
               ) : (
-                <p className="text-center text-amber-400 py-2">No tail number found in the box. The photo is still attached.</p>
+                <p className="text-center text-warn py-2">No tail number found in the box. The photo is still attached.</p>
               )}
             </>
           )}
@@ -414,15 +421,15 @@ function ResultSheet({
           )}
 
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <button type="button" onClick={onRetake} className="rounded-xl border border-ramp-600 py-3">
+            <button type="button" onClick={onRetake} className="rounded-xl border border-line-strong py-3">
               Retake
             </button>
             {sheet.kind === "meter" && sheet.scan ? (
-              <button type="button" onClick={() => onUseMeter(sheet.scan!, sheet.photo)} className="rounded-xl bg-snap py-3 font-medium">
+              <button type="button" onClick={() => onUseMeter(sheet.scan!, sheet.photo)} className="rounded-xl bg-fuel text-on-fuel py-3 font-medium">
                 Use these numbers
               </button>
             ) : (
-              <button type="button" onClick={onClose} className="rounded-xl border border-ramp-600 py-3">
+              <button type="button" onClick={onClose} className="rounded-xl border border-line-strong py-3">
                 Type it instead
               </button>
             )}
@@ -447,12 +454,12 @@ function MeterScanSummary({ scan, fuel }: { scan: MeterScan; fuel: FuelType }) {
         const lastDigit = r.wheels.slice(-1);
         const pos = (Number(lastDigit) + r.fraction).toFixed(1);
         return (
-          <div key={key} className="rounded-xl bg-ramp-800 px-4 py-3">
+          <div key={key} className="rounded-xl bg-raised px-4 py-3">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm text-ramp-400">{label}</span>
-              <span className={`font-mono text-2xl ${r.legible ? "text-emerald-400" : "text-amber-400"}`}>{formatWheels(rounded, spec)}</span>
+              <span className="text-sm text-muted">{label}</span>
+              <span className={`font-mono text-2xl ${r.legible ? "text-ok" : "text-warn"}`}>{formatWheels(rounded, spec)}</span>
             </div>
-            <p className="text-xs text-ramp-400 mt-1">
+            <p className="text-xs text-muted mt-1">
               {!r.legible
                 ? "Hard to read. Check it against the meter."
                 : rounded !== r.wheels

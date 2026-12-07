@@ -2,6 +2,8 @@
 
 import { use, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 type Role = "tech" | "csr";
 
@@ -40,15 +42,15 @@ export function LoginForm({ searchParams }: { searchParams: Promise<{ role?: str
   }
 
   return (
-    <main className="min-h-dvh bg-ramp-850 text-slate-100 flex items-center justify-center px-6">
+    <main className="min-h-dvh bg-bg text-fg flex items-center justify-center px-6">
       <form onSubmit={submit} className="w-full max-w-sm flex flex-col gap-5">
         <div className="text-center">
-          <div className="text-4xl">⛽</div>
+          <div className="flex justify-center"><Logo size={44} /></div>
           <h1 className="text-2xl font-medium mt-2">SnapFuel</h1>
-          <p className="text-ramp-400 text-sm mt-1">Fuel numbers from the ramp to the desk</p>
+          <p className="text-muted text-sm mt-1">Fuel numbers from the ramp to the desk</p>
         </div>
 
-        <div role="radiogroup" aria-label="Role" className="grid grid-cols-2 rounded-xl border border-ramp-600 overflow-hidden">
+        <div role="radiogroup" aria-label="Role" className="grid grid-cols-2 rounded-xl border border-line-strong overflow-hidden">
           {(
             [
               ["tech", "Line tech"],
@@ -61,7 +63,7 @@ export function LoginForm({ searchParams }: { searchParams: Promise<{ role?: str
               role="radio"
               aria-checked={role === value}
               onClick={() => setRole(value)}
-              className={`py-3.5 font-medium ${role === value ? "bg-snap text-white" : "bg-ramp-900 text-slate-300"}`}
+              className={`py-3.5 font-medium ${role === value ? "bg-fuel text-on-fuel" : "bg-surface text-muted"}`}
             >
               {label}
             </button>
@@ -69,7 +71,7 @@ export function LoginForm({ searchParams }: { searchParams: Promise<{ role?: str
         </div>
 
         <label className="flex flex-col gap-2">
-          <span className="text-sm text-ramp-400">PIN</span>
+          <span className="text-sm text-muted">PIN</span>
           <input
             type="password"
             inputMode="numeric"
@@ -79,14 +81,17 @@ export function LoginForm({ searchParams }: { searchParams: Promise<{ role?: str
               setPin(e.target.value);
               setError(null);
             }}
-            className="rounded-xl bg-ramp-950 border border-ramp-600 px-4 py-3.5 text-2xl tracking-[0.4em] text-center outline-none focus:border-snap-light"
+            className="rounded-xl bg-bg border border-line-strong px-4 py-3.5 text-2xl tracking-[0.4em] text-center outline-none focus:border-fuel"
           />
         </label>
-        {error && <p className="text-sm text-red-400 -mt-2">{error}</p>}
+        {error && <p className="text-sm text-danger -mt-2">{error}</p>}
 
-        <button type="submit" disabled={busy} className="rounded-2xl bg-snap py-4 text-lg font-medium disabled:opacity-60">
+        <button type="submit" disabled={busy} className="rounded-2xl bg-fuel text-on-fuel py-4 text-lg font-medium disabled:opacity-60">
           {busy ? "Signing in…" : "Sign in"}
         </button>
+        <div className="flex justify-center pt-4">
+          <ThemeToggle />
+        </div>
       </form>
     </main>
   );
