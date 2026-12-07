@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-ramp-950: #0b0e13;
+  --color-ramp-900: #0e1116;
+  --color-ramp-850: #151a21;
+  --color-ramp-800: #1b212a;
+  --color-ramp-700: #262c36;
+  --color-ramp-600: #2f3742;
+  --color-ramp-400: #8a94a6;
+  --color-snap: #1e6fd9;
+  --color-snap-light: #4c9bff;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
